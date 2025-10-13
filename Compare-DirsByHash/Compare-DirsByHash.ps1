@@ -1,4 +1,44 @@
+<#
+.SYNOPSIS
+    Compara arquivos entre dois diretórios usando checksum MD5.
 
+.DESCRIPTION
+    Procura arquivos com o mesmo nome (mesmo relative name se usar -Recursive) em $DirA e $DirB,
+    calcula Get-FileHash -Algorithm MD5 para cada arquivo e informa se os hashes são iguais,
+    diferentes, ou se o arquivo existe apenas em um dos diretórios.
+    
+.PARAMETER DirA
+    Primeiro diretório.
+
+.PARAMETER DirB
+    Segundo diretório.
+
+.PARAMETER Recursive
+    Se present, procura recursivamente mantendo paths relativos para comparação.
+
+.PARAMETER ReportCsv
+    Caminho para salvar relatório CSV com os resultados.
+
+.PARAMETER UseSha256
+    Se presente, usa SHA256 ao invés de MD5 (recomendado para maior segurança).
+
+.EXAMPLE
+    .\Compare-DirsByHash.ps1 -DirA "C:\A" -DirB "C:\B" -Recursive -ReportCsv "C:\temp\relatorio.csv"
+
+    Usar SHA256 em vez de MD5 (recomendado se você quer resistência a colisões):
+    .\Compare-DirsByHash.ps1 -DirA "C:\Users\pablo.perez\Desktop\Pablo\TesteMD5\DiretorioA" -DirB "C:\Users\pablo.perez\Desktop\Pablo\TesteMD5\DiretorioB" -Recursive -UseSha256 -ReportCsv ".\saida.csv" 
+
+    Com relatório HTML colorido
+    .\Compare-DirsByHash.ps1 -DirA "C:\Users\pablo.perez\Desktop\Pablo\TesteMD5\DiretorioA" -DirB "C:\Users\pablo.perez\Desktop\Pablo\TesteMD5\DiretorioB" -Recursive -ReportHtml ".\comparacao.html"
+
+#>
+
+
+<#
+.DESCRIPTION
+    Compara arquivos entre dois diretórios por hash (MD5 ou SHA256)
+    Mostra saída colorida no terminal e gera relatório HTML com destaque visual.
+#>
 
 param(
     [Parameter(Mandatory=$true)] [string]$DirA,
