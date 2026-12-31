@@ -26,10 +26,10 @@
     .\Compare-DirsByHash.ps1 -DirA "C:\A" -DirB "C:\B" -Recursive -ReportCsv "C:\temp\relatorio.csv"
 
     Usar SHA256 em vez de MD5 (recomendado se você quer resistência a colisões):
-    .\Compare-DirsByHash.ps1 -DirA "C:\Users\pablo.perez\Desktop\Pablo\TesteMD5\DiretorioA" -DirB "C:\Users\pablo.perez\Desktop\Pablo\TesteMD5\DiretorioB" -Recursive -UseSha256 -ReportCsv ".\saida.csv" 
+    .\Compare-DirsByHash.ps1 -DirA "C:\Dados\DiretorioA" -DirB "C:\Dados\DiretorioB" -Recursive -UseSha256 -ReportCsv ".\saida.csv" 
 
     Com relatório HTML colorido
-    .\Compare-DirsByHash.ps1 -DirA "C:\Users\pablo.perez\Desktop\Pablo\TesteMD5\DiretorioA" -DirB "C:\Users\pablo.perez\Desktop\Pablo\TesteMD5\DiretorioB" -Recursive -ReportHtml ".\comparacao.html"
+    .\Compare-DirsByHash.ps1 -DirA "C:\Dados\DiretorioA" -DirB "C:\Dados\DiretorioB" -Recursive -ReportHtml ".\comparacao.html"
 
 #>
 
@@ -159,15 +159,15 @@ if ($ReportHtml) {
             'OnlyInB'   { '#fff3cd' }
             'Error'     { '#f5c6cb' }
         }
-        "<tr style='background-color:$bg'>
-            <td>$($r.FileName)</td>
-            <td>$($r.Status)</td>
+        "<tr style='background-color:$bg'>"
+            <td>$([System.Net.WebUtility]::HtmlEncode([string]$r.FileName))</td>
+            <td>$([System.Net.WebUtility]::HtmlEncode([string]$r.Status))</td>
             <td>$($r.SizeA)</td>
             <td>$($r.SizeB)</td>
             <td>$($r.LastWriteA)</td>
             <td>$($r.LastWriteB)</td>
-            <td>$($r.PathA)</td>
-            <td>$($r.PathB)</td>
+            <td>$([System.Net.WebUtility]::HtmlEncode([string]$r.PathA))</td>
+            <td>$([System.Net.WebUtility]::HtmlEncode([string]$r.PathB))</td>
         </tr>"
     }
 
@@ -186,7 +186,7 @@ h2 { color: #333; }
 </head>
 <body>
 <h2>Relatório de Comparação de Arquivos</h2>
-<p><b>Diretório A:</b> $DirA<br><b>Diretório B:</b> $DirB<br><b>Algoritmo:</b> $algo</p>
+<p><b>Diretório A:</b> $([System.Net.WebUtility]::HtmlEncode($DirA))<br><b>Diretório B:</b> $([System.Net.WebUtility]::HtmlEncode($DirB))<br><b>Algoritmo:</b> $algo</p>
 <table>
 <tr><th>Arquivo</th><th>Status</th><th>TamanhoA</th><th>TamanhoB</th>
 <th>ModificadoA</th><th>ModificadoB</th><th>PathA</th><th>PathB</th></tr>
